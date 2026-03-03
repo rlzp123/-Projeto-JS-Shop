@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Checkout Inteligente</title>
+
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #000000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      width: 300px;
+    }
+
+    h2 {
+      text-align: center;
+      color: #ad8708;
+    }
+
+    input, select, button {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      background: #cc0d0d;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #0ea008;
+    }
+
+    .resultado {
+      margin-top: 15px;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    .erro {
+      color: red;
+    }
+
+    .sucesso {
+      color: rgb(18, 29, 187);
+    }
+  </style>
+
+
+</head>
+<body>
+
+  <div class="card">
+    <h2>🛒 Checkout Inteligente</h2>
+
+    <input type="text" id="preco" placeholder="Preço (ex: 125.50)">
+    <input type="text" id="qtd" placeholder="Quantidade (ex: 3)">
+
+    <select id="cupom">
+      <option value="false">Sem Cupom</option>
+      <option value="true">Com Cupom (10%)</option>
+    </select>
+
+    <button onclick="checkoutInteligente()">Calcular</button>
+
+    <div id="resultado" class="resultado"></div>
+  </div>
+
+  <script>
+    function checkoutInteligente() {
+
+      // 🔹 Captura dos valores (sempre STRING)
+      const inputPreco = document.getElementById("preco").value;
+      const inputQtd = document.getElementById("qtd").value;
+      const inputCupom = document.getElementById("cupom").value;
+
+      console.log("Tipos recebidos:",
+        typeof inputPreco,
+        typeof inputQtd,
+        typeof inputCupom
+      );
+
+      // 🔹 Conversão de tipos
+      const preco = parseFloat(inputPreco);
+      const quantidade = parseInt(inputQtd);
+      const cupom = (inputCupom === "true");
+
+      console.log("Tipos convertidos:",
+        typeof preco,
+        typeof quantidade,
+        typeof cupom
+      );
+
+      const resultadoDiv = document.getElementById("resultado");
+
+      // 🔹 Tratamento de erro
+      if (isNaN(preco) || isNaN(quantidade)) {
+        resultadoDiv.innerHTML = "❌ Preço ou quantidade inválidos.";
+        resultadoDiv.className = "resultado erro";
+        console.log("Erro: valor inválido (NaN)");
+        return;
+      }
+
+      // 🔹 Cálculo do subtotal
+      let subtotal = preco * quantidade;
+
+      // 🔹 Aplicação de desconto
+      if (cupom) {
+        subtotal *= 0.9;
+        console.log("Cupom aplicado!");
+      }
+
+      // 🔹 Formatação em moeda
+      const totalFormatado = subtotal.toLocaleString("pt-BR", {
+        style: "currency",
+        currency: "BRL"
+      });
+
+      resultadoDiv.innerHTML = "💰 Total: " + totalFormatado;
+      resultadoDiv.className = "resultado sucesso";
+
+      console.log("Total final:", totalFormatado);
+    }
+  </script>
+
+</body>
+</html>
